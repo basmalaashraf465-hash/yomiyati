@@ -12,10 +12,40 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="app">
+<div class="scrim" id="scrim"></div>
+
+<nav class="rail" id="rail" aria-label="أقسام اليوميات">
+  <div class="rail-brand">يومياتي</div>
+  <ul class="rail-list">
+    <li><button class="rlink active" data-tab="home" type="button"><span class="rico"><svg viewBox="0 0 24 24"><path d="M3 10.6 12 3l9 7.6"/><path d="M5.5 9.6V21h13V9.6"/></svg></span><span class="rlabel">الرئيسية</span></button></li>
+    <li><button class="rlink" data-tab="study" type="button"><span class="rico"><svg viewBox="0 0 24 24"><path d="M12 6.5S9.5 4.5 4 4.5v13C9.5 17.5 12 19.5 12 19.5s2.5-2 8-2v-13c-5.5 0-8 2-8 2z"/><path d="M12 6.5v13"/></svg></span><span class="rlabel">الدراسة</span></button></li>
+    <li><button class="rlink" data-tab="workouts" type="button"><span class="rico"><svg viewBox="0 0 24 24"><path d="M6.5 7v10M17.5 7v10M3.5 9.6v4.8M20.5 9.6v4.8M6.5 12h11"/></svg></span><span class="rlabel">التمارين</span></button></li>
+    <li><button class="rlink" data-tab="food" type="button"><span class="rico"><svg viewBox="0 0 24 24"><path d="M12 3s5.2 4.6 5.2 9.2a5.2 5.2 0 0 1-10.4 0c0-2 .9-3.4 2-4.4 0 1.5.8 2.6 2 2.6 0-3 1.2-5.6 1.2-7.4z"/></svg></span><span class="rlabel">الأكل</span></button></li>
+    <li><button class="rlink" data-tab="quran" type="button"><span class="rico"><svg viewBox="0 0 24 24"><path d="M4 5.5A2 2 0 0 1 6 3.5h12v14H6a2 2 0 0 0-2 2z"/><path d="M4 19.5V5.5"/><path d="M14 3.5v6l-2-1.3-2 1.3v-6"/></svg></span><span class="rlabel">القرآن</span></button></li>
+    <li><button class="rlink" data-tab="habits" type="button"><span class="rico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.4 12.4l2.4 2.4 4.8-4.9"/></svg></span><span class="rlabel">العادات</span></button></li>
+    <li><button class="rlink" data-tab="books" type="button"><span class="rico"><svg viewBox="0 0 24 24"><path d="M4 5.4A2.4 2.4 0 0 1 6.4 3H20v15H6.4A2.4 2.4 0 0 0 4 20.4z"/><path d="M4 20.4V5.4"/></svg></span><span class="rlabel">الكتب</span></button></li>
+    <li><button class="rlink" data-tab="goals" type="button"><span class="rico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1"/></svg></span><span class="rlabel">الأهداف</span></button></li>
+    <li><button class="rlink" data-tab="achv" type="button"><span class="rico"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.4"/><path d="M8.6 13.6 7 21l5-2.6L17 21l-1.6-7.4"/></svg></span><span class="rlabel">الإنجازات</span></button></li>
+    <li><button class="rlink" data-tab="table" type="button"><span class="rico"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9.8h18M9.2 9.8v9.7"/></svg></span><span class="rlabel">الجدول</span></button></li>
+    <li><button class="rlink" data-tab="more" type="button"><span class="rico"><svg viewBox="0 0 24 24"><path d="M4 7.5h16M4 12h16M4 16.5h10"/></svg></span><span class="rlabel">ملخص</span></button></li>
+  </ul>
+  <div class="rail-foot">
+    <button class="rbtn" type="button" data-act="toggle-theme" id="themeBtn2" aria-label="الوضع الليلي"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg><span>الوضع</span></button>
+    <button class="rbtn" type="button" data-act="open-settings" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.32a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.64 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.64 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.64h.09A1.7 1.7 0 0 0 10.12 3.1V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15.15 4.64a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9v.09a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.56 1.03z"/></svg><span>الإعدادات</span></button>
+  </div>
+</nav>
+
+<header class="topbar">
+  <button class="navbtn" type="button" id="navToggle" aria-controls="rail" aria-expanded="false" aria-label="الأقسام">
+    <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <span class="topbar-title">يومياتي</span>
+</header>
+
+<main class="app">
 
   <!-- ============ الرئيسية ============ -->
-  <section class="view active" id="view-home">
+  <section class="view" id="view-home">
     <header class="hero" data-accent="home">
       <div class="hero-top">
         <div class="who">
@@ -50,6 +80,7 @@
 
   <!-- ============ الدراسة ============ -->
   <section class="view" id="view-study" data-accent="study">
+    <header class="sec-head"><h2>الدراسة</h2></header>
     <div class="card">
       <div class="chead">
         <span class="cicon" data-icon="study"></span>
@@ -104,6 +135,7 @@
 
   <!-- ============ التمارين ============ -->
   <section class="view" id="view-workouts" data-accent="workouts">
+    <header class="sec-head"><h2>التمارين</h2></header>
     <div class="card">
       <div class="chead">
         <span class="cicon" data-icon="workouts"></span>
@@ -159,6 +191,7 @@
 
   <!-- ============ الأكل ============ -->
   <section class="view" id="view-food" data-accent="food">
+    <header class="sec-head"><h2>الأكل</h2></header>
     <div class="card">
       <div class="chead">
         <span class="cicon" data-icon="food"></span>
@@ -192,27 +225,10 @@
     </div>
   </section>
 
-  <!-- ============ المزيد ============ -->
-  <section class="view" id="view-more" data-accent="more">
-    <div class="card plain">
-      <div class="chead">
-        <span class="cicon" data-icon="more"></span>
-        <div><h2>المزيد</h2><p class="sub">كل حاجة في مكان واحد</p></div>
-      </div>
-      <div class="tiles" id="moreGrid"></div>
-    </div>
-    <div class="card">
-      <div class="chead">
-        <span class="cicon" data-icon="plan"></span>
-        <div><h2>ملخص سريع</h2><p class="sub">أرقامك في نظرة</p></div>
-      </div>
-      <div id="moreSummary"></div>
-    </div>
-  </section>
 
   <!-- ============ القرآن ============ -->
   <section class="view" id="view-quran" data-accent="quran">
-    <button class="back" data-tab="more">› المزيد</button>
+    <header class="sec-head"><h2>القرآن</h2></header>
     <div class="card">
       <div class="chead">
         <span class="cicon" data-icon="quran"></span>
@@ -254,7 +270,7 @@
 
   <!-- ============ العادات ============ -->
   <section class="view" id="view-habits" data-accent="habits">
-    <button class="back" data-tab="more">› المزيد</button>
+    <header class="sec-head"><h2>العادات</h2></header>
     <div class="card">
       <div class="chead">
         <span class="cicon" data-icon="habits"></span>
@@ -287,7 +303,7 @@
 
   <!-- ============ المكتبة ============ -->
   <section class="view" id="view-books" data-accent="books">
-    <button class="back" data-tab="more">› المزيد</button>
+    <header class="sec-head"><h2>الكتب</h2></header>
     <div class="card">
       <div class="chead">
         <span class="cicon" data-icon="books"></span>
@@ -329,7 +345,7 @@
 
   <!-- ============ الأهداف ============ -->
   <section class="view" id="view-goals" data-accent="goals">
-    <button class="back" data-tab="more">› المزيد</button>
+    <header class="sec-head"><h2>الأهداف</h2></header>
     <div class="card">
       <div class="chead">
         <span class="cicon" data-icon="goals"></span>
@@ -360,7 +376,7 @@
 
   <!-- ============ الإنجازات ============ -->
   <section class="view" id="view-achv" data-accent="achv">
-    <button class="back" data-tab="more">› المزيد</button>
+    <header class="sec-head"><h2>الإنجازات</h2></header>
     <div class="card">
       <div class="chead">
         <span class="cicon" data-icon="achv"></span>
@@ -392,7 +408,7 @@
 
   <!-- ============ الجداول ============ -->
   <section class="view" id="view-table" data-accent="table">
-    <button class="back" data-tab="more">› المزيد</button>
+    <header class="sec-head"><h2>الجدول</h2></header>
     <div class="card">
       <div class="chead">
         <span class="cicon" data-icon="calendar"></span>
@@ -423,21 +439,18 @@
     </div>
   </section>
 
-</div>
-
-<!-- tabbar -->
-<nav class="tabbar">
-  <button class="tab active" data-tab="home" data-accent="home">
-    <span class="ico"><svg viewBox="0 0 24 24"><path d="M3 10.6 12 3l9 7.6"/><path d="M5.5 9.6V21h13V9.6"/></svg></span>الرئيسية</button>
-  <button class="tab" data-tab="study" data-accent="study">
-    <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 6.5S9.5 4.5 4 4.5v13C9.5 17.5 12 19.5 12 19.5s2.5-2 8-2v-13c-5.5 0-8 2-8 2z"/><path d="M12 6.5v13"/></svg></span>الدراسة</button>
-  <button class="tab" data-tab="workouts" data-accent="workouts">
-    <span class="ico"><svg viewBox="0 0 24 24"><path d="M6.5 7v10M17.5 7v10M3.5 9.6v4.8M20.5 9.6v4.8M6.5 12h11"/></svg></span>التمارين</button>
-  <button class="tab" data-tab="food" data-accent="food">
-    <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3s5.2 4.6 5.2 9.2a5.2 5.2 0 0 1-10.4 0c0-2 .9-3.4 2-4.4 0 1.5.8 2.6 2 2.6 0-3 1.2-5.6 1.2-7.4z"/></svg></span>الأكل</button>
-  <button class="tab" data-tab="more" data-accent="more">
-    <span class="ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span>المزيد</button>
-</nav>
+  <!-- ============ نظرة عامة ============ -->
+  <section class="view" id="view-more" data-accent="more">
+    <header class="sec-head"><h2>نظرة عامة</h2></header>
+    <div class="card">
+      <div class="chead">
+        <span class="cicon" data-icon="plan"></span>
+        <div><h2>ملخص سريع</h2><p class="sub">أرقامك في نظرة</p></div>
+      </div>
+      <div id="moreSummary"></div>
+    </div>
+  </section>
+</main>
 
 <!-- settings sheet -->
 <div class="overlay" id="settingsOverlay">
